@@ -1,7 +1,7 @@
 export interface TechnicalSkill {
   id: string;
   name: string;
-  category: 'Web Development' | 'Programming Languages';
+  category: 'Frontend Development' | 'Programming Fundamentals';
   summary: string;
   keyTopics: string[];
   codePreview: string;
@@ -11,6 +11,7 @@ export interface AICreativeSkill {
   id: string;
   title: string;
   subtitle: string;
+  categoryLabel: 'AI Creative Tools / Workflows';
   focusArea: string;
   description: string;
   workflows: string[];
@@ -19,12 +20,16 @@ export interface AICreativeSkill {
 export interface PortfolioProject {
   id: string;
   title: string;
-  category: 'Web Development' | 'Programming' | 'AI Creative';
+  category: 'Frontend Development' | 'Programming Fundamentals' | 'AI Creative Tools / Workflows';
   statusLabel: string;
-  techStack: string;
   description: string;
+  technologies: string[];
+  techStack: string;
   highlights: string[];
   image: string;
+  imageAlt: string;
+  githubUrl?: string;
+  liveDemoUrl?: string;
 }
 
 export interface EducationItem {
@@ -38,13 +43,14 @@ export interface EducationItem {
   highlights: string[];
 }
 
-export const RESUME_PDF_PATH = '/assets/aistudio/Dushyant_Busa_Resume_Updated_635b8f42.pdf';
+export const RESUME_PDF_PATH = '/Dushyant_Busa_Resume.pdf';
 export const RESUME_DOWNLOAD_FILENAME = 'Dushyant_Busa_Resume.pdf';
 
 export const PERSONAL_INFO = {
   fullName: 'Dushyant Narendrabhai Busa',
   shortName: 'Dushyant Busa',
   professionalTitle: 'Frontend Developer | AI Creative Technologist',
+  roleHeadline: 'BCA Student · Frontend Developer · AI Creative Explorer',
   location: 'Rajkot, Gujarat, India',
   email: 'dusyantbusa@gmail.com',
   phone: '9510329185',
@@ -53,7 +59,7 @@ export const PERSONAL_INFO = {
   linkedin: 'https://www.linkedin.com/in/dushyant-busa-4a98a6452/',
   linkedinHandle: 'linkedin.com/in/dushyant-busa-4a98a6452',
   educationSummary: 'BCA (2nd Year) · Darshan University · Expected Graduation: 2028',
-  experienceStatus: 'Fresher — Currently seeking my first professional opportunity',
+  experienceStatus: 'Fresher — Open to Frontend Developer Internships & Entry-Level Roles',
   profileSummary:
     'BCA student with foundational knowledge of programming and web development. Eager to strengthen technical skills, learn new technologies, and contribute to practical projects.',
   careerObjective:
@@ -80,8 +86,29 @@ export const HERO_HIGHLIGHTS = [
   },
   {
     value: 'Fresher',
-    label: 'Open to Opportunities',
-    context: 'Seeking internships & entry-level frontend / web development roles',
+    label: 'Open to Internships',
+    context: 'Seeking frontend developer internships & entry-level web roles',
+  },
+];
+
+export const SKILL_CATEGORY_OVERVIEW = [
+  {
+    id: 'cat-frontend',
+    category: 'Frontend Development',
+    skills: ['HTML', 'CSS', 'JavaScript'],
+    summary: 'Semantic HTML5 markup, responsive CSS Grid/Flexbox layouts, and interactive DOM scripting.',
+  },
+  {
+    id: 'cat-programming',
+    category: 'Programming Fundamentals',
+    skills: ['C', 'Java'],
+    summary: 'Structured procedural logic in C and Object-Oriented Programming (OOP) fundamentals in Java.',
+  },
+  {
+    id: 'cat-ai-creative',
+    category: 'AI Creative Tools / Workflows',
+    skills: ['AI Image Generation', 'AI Video Generation', 'AI-Assisted Creative Workflows'],
+    summary: 'Exploring generative visual media, prompt direction, and AI-assisted UI ideation.',
   },
 ];
 
@@ -89,7 +116,7 @@ export const TECHNICAL_SKILLS: TechnicalSkill[] = [
   {
     id: 'skill-html',
     name: 'HTML',
-    category: 'Web Development',
+    category: 'Frontend Development',
     summary:
       'Structuring semantic, accessible, and well-organized web pages with clean document hierarchy and modern HTML5 elements.',
     keyTopics: [
@@ -102,7 +129,7 @@ export const TECHNICAL_SKILLS: TechnicalSkill[] = [
   {
     id: 'skill-css',
     name: 'CSS',
-    category: 'Web Development',
+    category: 'Frontend Development',
     summary:
       'Styling responsive layouts for mobile, tablet, and desktop screens using Flexbox, CSS Grid, custom properties, and clean visual transitions.',
     keyTopics: [
@@ -115,7 +142,7 @@ export const TECHNICAL_SKILLS: TechnicalSkill[] = [
   {
     id: 'skill-javascript',
     name: 'JavaScript',
-    category: 'Web Development',
+    category: 'Frontend Development',
     summary:
       'Building interactive user interfaces, handling DOM events, managing client-side state, and creating dynamic web behaviors.',
     keyTopics: [
@@ -128,7 +155,7 @@ export const TECHNICAL_SKILLS: TechnicalSkill[] = [
   {
     id: 'skill-c',
     name: 'C',
-    category: 'Programming Languages',
+    category: 'Programming Fundamentals',
     summary:
       'Foundational procedural programming, structured logic, control flow, arrays, functions, and step-by-step algorithmic problem solving.',
     keyTopics: [
@@ -141,7 +168,7 @@ export const TECHNICAL_SKILLS: TechnicalSkill[] = [
   {
     id: 'skill-java',
     name: 'Java',
-    category: 'Programming Languages',
+    category: 'Programming Fundamentals',
     summary:
       'Object-oriented programming fundamentals including classes, objects, inheritance, encapsulation, and core Java syntax.',
     keyTopics: [
@@ -178,6 +205,7 @@ export const AI_CREATIVE_SKILLS: AICreativeSkill[] = [
     id: 'ai-image-generation',
     title: 'AI Image Generation',
     subtitle: 'Visual concept creation, prompt crafting, and digital asset experimentation.',
+    categoryLabel: 'AI Creative Tools / Workflows',
     focusArea: 'Generative Visual Media · Prompt Design',
     description:
       'Creating high-contrast visual concepts, UI inspiration boards, and digital illustrations using modern AI image generation tools through structured descriptive prompting.',
@@ -191,6 +219,7 @@ export const AI_CREATIVE_SKILLS: AICreativeSkill[] = [
     id: 'ai-video-generation',
     title: 'AI Video Generation',
     subtitle: 'Motion concept generation and creative storytelling using AI video tools.',
+    categoryLabel: 'AI Creative Tools / Workflows',
     focusArea: 'Generative Motion · Visual Storytelling',
     description:
       'Exploring AI-driven video generation tools to turn static visual concepts and text prompts into smooth short-form motion sequences and creative visual loops.',
@@ -204,6 +233,7 @@ export const AI_CREATIVE_SKILLS: AICreativeSkill[] = [
     id: 'ai-creative-workflows',
     title: 'AI-Assisted Creative Workflows',
     subtitle: 'Combining frontend web development with modern AI productivity and design tools.',
+    categoryLabel: 'AI Creative Tools / Workflows',
     focusArea: 'Creative Workflow · Modern Web Craft',
     description:
       'Integrating AI tools responsibly into the learning and creative workflow—from rapid UI ideation and design reference exploration to code learning and layout iteration.',
@@ -215,21 +245,54 @@ export const AI_CREATIVE_SKILLS: AICreativeSkill[] = [
   },
 ];
 
+/**
+ * GENUINE_PROJECTS
+ * To add a new genuine project in the future, add an entry to this array using the following template:
+ * {
+ *   id: 'proj-unique-id',
+ *   title: 'Your Project Title',
+ *   category: 'Frontend Development',
+ *   statusLabel: 'Completed · 2026',
+ *   description: 'Concise summary of what the project does and how you built it.',
+ *   technologies: ['HTML', 'CSS', 'JavaScript'],
+ *   techStack: 'HTML · CSS · JavaScript',
+ *   highlights: [
+ *     'Key feature or learning highlight 1',
+ *     'Key feature or learning highlight 2',
+ *   ],
+ *   image: '/src/assets/images/your-project-preview.jpg',
+ *   imageAlt: 'Screenshot of Your Project Title',
+ *   githubUrl: 'https://github.com/dushyantbusa-gif/your-repo',
+ *   liveDemoUrl: 'https://your-live-demo-url.example.com', // optional
+ * }
+ */
 export const GENUINE_PROJECTS: PortfolioProject[] = [
   {
     id: 'proj-personal-portfolio',
     title: 'Personal Developer & AI Creative Portfolio',
-    category: 'Web Development',
+    category: 'Frontend Development',
     statusLabel: 'Live Project · 2026',
+    technologies: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'React Bits',
+    ],
     techStack: 'HTML · CSS · JavaScript · React 19 · TypeScript · Tailwind CSS v4 · React Bits',
     description:
-      'My personal developer portfolio and interactive resume website featuring a Linear and Vercel-inspired dark charcoal and lavender design system, React Bits animations, and direct PDF resume preview and download.',
+      'My personal developer portfolio and interactive resume website featuring a Linear and Vercel-inspired dark charcoal and lavender design system, accessible React Bits animations, and verified PDF resume preview and download.',
     highlights: [
-      'Integrated React Bits SplitText, DecryptedText, SpotlightCard, TiltedCard, Magnet, and Aurora/Squares canvas backgrounds',
-      'Responsive dark charcoal and lavender glassmorphic layout across mobile, tablet, and desktop',
-      'Built-in PDF Resume viewer and direct one-click Resume download',
+      'Integrated React Bits SplitText, DecryptedText, SpotlightCard, TiltedCard, Magnet, and Aurora/Squares canvas backgrounds with prefers-reduced-motion compliance',
+      'Responsive dark charcoal and lavender layout across mobile, tablet, and desktop viewports',
+      'Built-in PDF Resume viewer, one-click Resume download, and direct mailto/phone contact workflows',
     ],
     image: '/src/assets/images/hero_frontend_developer_setup_1795845253020.jpg',
+    imageAlt:
+      'Preview of Dushyant Busa Personal Developer and AI Creative Portfolio website interface',
+    githubUrl: 'https://github.com/dushyantbusa-gif',
   },
 ];
 

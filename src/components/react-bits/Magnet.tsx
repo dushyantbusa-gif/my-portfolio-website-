@@ -17,7 +17,14 @@ export const Magnet: React.FC<MagnetProps> = ({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (disabled || !ref.current || window.innerWidth < 1024) return;
+    if (
+      disabled ||
+      !ref.current ||
+      window.innerWidth < 1024 ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -27,22 +34,27 @@ export const Magnet: React.FC<MagnetProps> = ({
   };
 
   const handleMouseLeave = () => {
-    setOffset({ x: 0, y: 0 });
+    if (offset.x !== 0 || offset.y !== 0) {
+      setOffset({ x: 0, y: 0 });
+    }
   };
+
+  const hasOffset = offset.x !== 0 || offset.y !== 0;
 
   return (
     <div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`,
-        transition:
-          offset.x === 0 && offset.y === 0
-            ? 'transform 320ms cubic-bezier(0.16, 1, 0.3, 1)'
-            : 'transform 90ms linear',
-      }}
-      className={`inline-block will-change-transform ${className}`}
+      style={
+        hasOffset
+          ? {
+              transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`,
+              transition: 'transform 90ms linear',
+            }
+          : undefined
+      }
+      className={`inline-block lg:will-change-transform ${className}`}
     >
       {children}
     </div>

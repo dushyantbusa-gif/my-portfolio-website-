@@ -24,8 +24,19 @@ export const DecryptedText: React.FC<DecryptedTextProps> = ({
   const [displayText, setDisplayText] = useState(text);
   const [isScrambling, setIsScrambling] = useState(false);
 
+  const shouldSkipAnimation = () => {
+    if (typeof window === 'undefined') return true;
+    return (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.innerWidth < 768
+    );
+  };
+
   const runDecryption = useCallback(() => {
-    if (isScrambling) return;
+    if (isScrambling || shouldSkipAnimation()) {
+      setDisplayText(text);
+      return;
+    }
     setIsScrambling(true);
 
     let iteration = 0;
@@ -36,7 +47,7 @@ export const DecryptedText: React.FC<DecryptedTextProps> = ({
         text
           .split('')
           .map((char, idx) => {
-            if (char === ' ' || char === '·' || char === '—') return char;
+            if (char === ' ' || char === '·' || char === '—' || char === '|') return char;
             const revealProgress = (iteration / maxIterations) * totalLength;
             if (idx < revealProgress) {
               return text[idx];
@@ -67,9 +78,9 @@ export const DecryptedText: React.FC<DecryptedTextProps> = ({
     <span
       onMouseEnter={animateOnHover ? runDecryption : undefined}
       className={`inline-block font-mono tabular-nums cursor-default select-none ${className}`}
-      aria-label={text}
     >
-      {displayText}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{displayText}</span>
     </span>
   );
 };
