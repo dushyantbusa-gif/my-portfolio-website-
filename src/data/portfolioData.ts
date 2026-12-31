@@ -1,375 +1,283 @@
-export interface TechnicalSkill {
+/**
+ * Editable portfolio content for Dushyant Narendrabhai Busa.
+ * Update skills, projects, education, and journey milestones directly in this file.
+ */
+
+export type SkillLevel = 'Familiar' | 'Basic' | 'Learning';
+
+export interface SkillItem {
   id: string;
   name: string;
-  category: 'Frontend Development' | 'Programming Fundamentals';
-  summary: string;
-  keyTopics: string[];
-  codePreview: string;
+  category: 'Frontend Development' | 'Programming Languages' | 'Computer Science';
+  level: SkillLevel;
 }
 
-export interface AICreativeSkill {
+export interface SkillCategoryGroup {
   id: string;
   title: string;
-  subtitle: string;
-  categoryLabel: 'AI Creative Tools / Workflows';
-  focusArea: string;
+  category: SkillItem['category'];
   description: string;
-  workflows: string[];
+  skills: SkillItem[];
 }
 
-export interface PortfolioProject {
+export interface ProjectItem {
   id: string;
+  number: string;
   title: string;
-  category: 'Frontend Development' | 'Programming Fundamentals' | 'AI Creative Tools / Workflows';
-  statusLabel: string;
-  description: string;
+  status: 'In Progress' | 'Live';
+  shortDescription: string;
+  fullDescription: string;
   technologies: string[];
-  techStack: string;
-  highlights: string[];
-  image: string;
-  imageAlt: string;
+  visualType: 'campus-map' | 'portfolio';
   githubUrl?: string;
+  githubLabel?: string;
   liveDemoUrl?: string;
+  liveDemoLabel?: string;
+  notes: string[];
 }
 
-export interface EducationItem {
+export interface EducationEntry {
   id: string;
-  degree: string;
   institution: string;
+  degree: string;
   period: string;
-  status: string;
-  scoreOrDetail: string;
+  location: string;
+  detail: string;
+}
+
+export interface JourneyMilestone {
+  id: string;
+  step: string;
+  title: string;
   description: string;
-  highlights: string[];
 }
 
 export const RESUME_PDF_PATH = '/Dushyant_Busa_Resume.pdf';
 export const RESUME_DOWNLOAD_FILENAME = 'Dushyant_Busa_Resume.pdf';
 
 export const PERSONAL_INFO = {
+  logo: 'DB.',
   fullName: 'Dushyant Narendrabhai Busa',
-  shortName: 'Dushyant Busa',
-  professionalTitle: 'Frontend Developer | AI Creative Technologist',
-  roleHeadline: 'BCA Student · Frontend Developer · AI Creative Explorer',
+  displayName: 'Dushyant Busa',
   location: 'Rajkot, Gujarat, India',
+  roleIdentity: 'Student Developer · Web Development Enthusiast',
+  careerGoal: 'Aspiring Full Stack Developer',
+  degree: 'Bachelor of Computer Applications (BCA)',
+  university: 'Darshan University',
+  academicYear: 'Second Year',
+  expectedGraduation: '2028',
   email: 'dusyantbusa@gmail.com',
   phone: '9510329185',
-  github: 'https://github.com/dushyantbusa-gif',
+  githubUrl: 'https://github.com/dushyantbusa-gif',
   githubHandle: 'github.com/dushyantbusa-gif',
-  linkedin: 'https://www.linkedin.com/in/dushyant-busa-4a98a6452/',
+  portfolioRepoUrl: 'https://github.com/dushyantbusa-gif/my-portfolio-website-',
+  linkedinUrl: 'https://www.linkedin.com/in/dushyant-busa-4a98a6452/',
   linkedinHandle: 'linkedin.com/in/dushyant-busa-4a98a6452',
-  educationSummary: 'BCA (2nd Year) · Darshan University · Expected Graduation: 2028',
-  experienceStatus: 'Fresher — Open to Frontend Developer Internships & Entry-Level Roles',
-  profileSummary:
+  footerSummary:
+    'Second-year BCA student at Darshan University learning modern web development and building practical projects.',
+  resumeProfileSummary:
     'BCA student with foundational knowledge of programming and web development. Eager to strengthen technical skills, learn new technologies, and contribute to practical projects.',
-  careerObjective:
+  resumeCareerObjective:
     'Seeking an opportunity to apply my foundational programming and web development knowledge, improve my practical skills, and contribute to a team while continuing to learn and grow.',
 };
 
-export const HERO_IMAGE = '/src/assets/images/hero_frontend_developer_setup_1795845253020.jpg';
+export const HERO_CONTENT = {
+  heading: "Hi, I'm Dushyant Busa.",
+  subheading:
+    'An aspiring Full Stack Developer exploring the web and building ideas into real projects.',
+  supportingText:
+    "I'm currently pursuing BCA at Darshan University, learning modern web technologies and improving my programming skills through practical projects.",
+  location: 'Rajkot, Gujarat, India',
+};
 
-export const HERO_HIGHLIGHTS = [
-  {
-    value: 'BCA · 2nd Year',
-    label: 'Darshan University',
-    context: 'Bachelor of Computer Applications · Expected Graduation: 2028',
-  },
-  {
-    value: '91.91 PR',
-    label: 'Class XII Percentile Rank',
-    context: 'Higher Secondary Examination completed in 2025',
-  },
-  {
-    value: '88.61 PR',
-    label: 'Class X Percentile Rank',
-    context: 'Secondary School Examination completed in 2023',
-  },
-  {
-    value: 'Fresher',
-    label: 'Open to Internships',
-    context: 'Seeking frontend developer internships & entry-level web roles',
-  },
-];
+export const ABOUT_CONTENT = {
+  heading: 'A little about me.',
+  paragraphs: [
+    "I'm Dushyant Busa, a second-year Bachelor of Computer Applications (BCA) student at Darshan University in Rajkot, Gujarat. My interest in technology began with learning how programs think and solve everyday problems.",
+    'In college, I focus on building clear fundamentals in programming languages like C and Java, alongside computer science coursework in database management and data structures. Outside of lectures, I spend my time learning modern web development—moving from HTML and CSS into JavaScript, React.js, and Python.',
+    "My goal is to become a Full Stack Developer by consistently building practical personal projects, understanding how frontend interfaces connect with backend systems, and writing clean, maintainable code.",
+  ],
+  quickFacts: [
+    { label: 'Education', value: 'BCA, Second Year' },
+    { label: 'University', value: 'Darshan University' },
+    { label: 'Location', value: 'Rajkot, Gujarat, India' },
+    { label: 'Expected Graduation', value: '2028' },
+    { label: 'Languages', value: 'Gujarati, Hindi, English (Basic)' },
+  ],
+};
 
-export const SKILL_CATEGORY_OVERVIEW = [
+/**
+ * Editable Skills Data (No fake percentages or advanced claims).
+ * Change any `level` between 'Familiar' | 'Basic' | 'Learning'.
+ */
+export const SKILL_GROUPS: SkillCategoryGroup[] = [
   {
-    id: 'cat-frontend',
+    id: 'frontend',
+    title: 'Frontend Development',
     category: 'Frontend Development',
-    skills: ['HTML', 'CSS', 'JavaScript'],
-    summary: 'Semantic HTML5 markup, responsive CSS Grid/Flexbox layouts, and interactive DOM scripting.',
-  },
-  {
-    id: 'cat-programming',
-    category: 'Programming Fundamentals',
-    skills: ['C', 'Java'],
-    summary: 'Structured procedural logic in C and Object-Oriented Programming (OOP) fundamentals in Java.',
-  },
-  {
-    id: 'cat-ai-creative',
-    category: 'AI Creative Tools / Workflows',
-    skills: ['AI Image Generation', 'AI Video Generation', 'AI-Assisted Creative Workflows'],
-    summary: 'Exploring generative visual media, prompt direction, and AI-assisted UI ideation.',
-  },
-];
-
-export const TECHNICAL_SKILLS: TechnicalSkill[] = [
-  {
-    id: 'skill-html',
-    name: 'HTML',
-    category: 'Frontend Development',
-    summary:
-      'Structuring semantic, accessible, and well-organized web pages with clean document hierarchy and modern HTML5 elements.',
-    keyTopics: [
-      'Semantic HTML5 Layout Elements',
-      'Forms, Inputs & Validation Attributes',
-      'SEO Meta Tags & Accessible Document Structure',
-    ],
-    codePreview: `<header>\n  <h1>Dushyant Narendrabhai Busa</h1>\n  <p>Frontend Developer | AI Creative Technologist</p>\n</header>`,
-  },
-  {
-    id: 'skill-css',
-    name: 'CSS',
-    category: 'Frontend Development',
-    summary:
-      'Styling responsive layouts for mobile, tablet, and desktop screens using Flexbox, CSS Grid, custom properties, and clean visual transitions.',
-    keyTopics: [
-      'Responsive Design & Media Queries',
-      'Flexbox & CSS Grid Layouts',
-      'Modern Dark UI Styling & Smooth Transitions',
-    ],
-    codePreview: `.portfolio-card {\n  display: grid;\n  background: #0F0F16;\n  border: 1px solid #232334;\n  border-radius: 16px;\n}`,
-  },
-  {
-    id: 'skill-javascript',
-    name: 'JavaScript',
-    category: 'Frontend Development',
-    summary:
-      'Building interactive user interfaces, handling DOM events, managing client-side state, and creating dynamic web behaviors.',
-    keyTopics: [
-      'DOM Manipulation & Event Handling',
-      'ES6+ Functions, Arrays & Objects',
-      'Interactive UI Logic & Dynamic Filtering',
-    ],
-    codePreview: `const filterSkills = (skills, category) =>\n  skills.filter((item) => item.category === category);`,
-  },
-  {
-    id: 'skill-c',
-    name: 'C',
-    category: 'Programming Fundamentals',
-    summary:
-      'Foundational procedural programming, structured logic, control flow, arrays, functions, and step-by-step algorithmic problem solving.',
-    keyTopics: [
-      'Control Structures & Loops',
-      'Functions, Arrays & Pointers Basics',
-      'Logical Thinking & Structured Problem Solving',
-    ],
-    codePreview: `#include <stdio.h>\nint main() {\n  printf("Foundational C Programming\\n");\n  return 0;\n}`,
-  },
-  {
-    id: 'skill-java',
-    name: 'Java',
-    category: 'Programming Fundamentals',
-    summary:
-      'Object-oriented programming fundamentals including classes, objects, inheritance, encapsulation, and core Java syntax.',
-    keyTopics: [
-      'Object-Oriented Programming (OOP) Concepts',
-      'Classes, Methods & Constructors',
-      'Core Java Syntax & Problem Solving',
-    ],
-    codePreview: `public class Portfolio {\n  public static void main(String[] args) {\n    System.out.println("Dushyant Busa - BCA");\n  }\n}`,
-  },
-];
-
-export const RELEVANT_STRENGTHS = [
-  'Foundational programming knowledge in C and Java',
-  'Basic web development knowledge using HTML, CSS, and JavaScript',
-  'Logical thinking and structured problem-solving',
-  'Willingness to learn and adapt to new technologies',
-];
-
-export const PERSONAL_INTERESTS = [
-  'Web Development',
-  'Programming',
-  'Problem Solving',
-  'Exploring New Technologies',
-];
-
-export const LANGUAGES_SPOKEN = [
-  { name: 'Gujarati', proficiency: 'Native / Fluent' },
-  { name: 'Hindi', proficiency: 'Proficient' },
-  { name: 'English', proficiency: 'Basic' },
-];
-
-export const AI_CREATIVE_SKILLS: AICreativeSkill[] = [
-  {
-    id: 'ai-image-generation',
-    title: 'AI Image Generation',
-    subtitle: 'Visual concept creation, prompt crafting, and digital asset experimentation.',
-    categoryLabel: 'AI Creative Tools / Workflows',
-    focusArea: 'Generative Visual Media · Prompt Design',
-    description:
-      'Creating high-contrast visual concepts, UI inspiration boards, and digital illustrations using modern AI image generation tools through structured descriptive prompting.',
-    workflows: [
-      'Crafting clear subject, lighting, composition, and mood prompts',
-      'Generating visual concepts and illustrations for web layouts',
-      'Iterating on aspect ratios, color harmony, and visual consistency',
+    description: 'Building responsive layouts, structured pages, and interactive interfaces.',
+    skills: [
+      { id: 'html', name: 'HTML', category: 'Frontend Development', level: 'Familiar' },
+      { id: 'css', name: 'CSS', category: 'Frontend Development', level: 'Familiar' },
+      { id: 'javascript', name: 'JavaScript', category: 'Frontend Development', level: 'Basic' },
+      { id: 'react', name: 'React.js', category: 'Frontend Development', level: 'Learning' },
     ],
   },
   {
-    id: 'ai-video-generation',
-    title: 'AI Video Generation',
-    subtitle: 'Motion concept generation and creative storytelling using AI video tools.',
-    categoryLabel: 'AI Creative Tools / Workflows',
-    focusArea: 'Generative Motion · Visual Storytelling',
-    description:
-      'Exploring AI-driven video generation tools to turn static visual concepts and text prompts into smooth short-form motion sequences and creative visual loops.',
-    workflows: [
-      'Image-to-video and text-to-video motion prompt direction',
-      'Camera movement, pacing, and atmospheric scene exploration',
-      'Combining generated clips into engaging creative presentations',
+    id: 'programming',
+    title: 'Programming Languages',
+    category: 'Programming Languages',
+    description: 'Developing core problem-solving logic and object-oriented thinking.',
+    skills: [
+      { id: 'c', name: 'C', category: 'Programming Languages', level: 'Basic' },
+      { id: 'java', name: 'Java', category: 'Programming Languages', level: 'Basic' },
+      { id: 'python', name: 'Python', category: 'Programming Languages', level: 'Learning' },
     ],
   },
   {
-    id: 'ai-creative-workflows',
-    title: 'AI-Assisted Creative Workflows',
-    subtitle: 'Combining frontend web development with modern AI productivity and design tools.',
-    categoryLabel: 'AI Creative Tools / Workflows',
-    focusArea: 'Creative Workflow · Modern Web Craft',
-    description:
-      'Integrating AI tools responsibly into the learning and creative workflow—from rapid UI ideation and design reference exploration to code learning and layout iteration.',
-    workflows: [
-      'Using DESIGN.md design system references for consistent UI styling',
-      'Accelerating frontend layout prototyping with structured prompts',
-      'Blending human creativity with AI-assisted visual assets',
+    id: 'cs',
+    title: 'Computer Science',
+    category: 'Computer Science',
+    description: 'Academic foundations that support full-stack software development.',
+    skills: [
+      { id: 'dbms', name: 'DBMS', category: 'Computer Science', level: 'Learning' },
+      {
+        id: 'data-structures',
+        name: 'Data Structures',
+        category: 'Computer Science',
+        level: 'Learning',
+      },
     ],
   },
 ];
 
 /**
- * GENUINE_PROJECTS
- * To add a new genuine project in the future, add an entry to this array using the following template:
- * {
- *   id: 'proj-unique-id',
- *   title: 'Your Project Title',
- *   category: 'Frontend Development',
- *   statusLabel: 'Completed · 2026',
- *   description: 'Concise summary of what the project does and how you built it.',
- *   technologies: ['HTML', 'CSS', 'JavaScript'],
- *   techStack: 'HTML · CSS · JavaScript',
- *   highlights: [
- *     'Key feature or learning highlight 1',
- *     'Key feature or learning highlight 2',
- *   ],
- *   image: '/src/assets/images/your-project-preview.jpg',
- *   imageAlt: 'Screenshot of Your Project Title',
- *   githubUrl: 'https://github.com/dushyantbusa-gif/your-repo',
- *   liveDemoUrl: 'https://your-live-demo-url.example.com', // optional
- * }
+ * Editable Projects List.
+ * To add a new project, append a ProjectItem object below.
+ * Never add fake screenshots, unverified repos, or fake live links.
  */
-export const GENUINE_PROJECTS: PortfolioProject[] = [
+export const PROJECTS: ProjectItem[] = [
   {
-    id: 'proj-personal-portfolio',
-    title: 'Personal Developer & AI Creative Portfolio',
-    category: 'Frontend Development',
-    statusLabel: 'Live Project · 2026',
-    technologies: [
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'React 19',
-      'TypeScript',
-      'Tailwind CSS v4',
-      'React Bits',
-    ],
-    techStack: 'HTML · CSS · JavaScript · React 19 · TypeScript · Tailwind CSS v4 · React Bits',
-    description:
-      'My personal developer portfolio and interactive resume website featuring a Linear and Vercel-inspired dark charcoal and lavender design system, accessible React Bits animations, and verified PDF resume preview and download.',
-    highlights: [
-      'Integrated React Bits SplitText, DecryptedText, SpotlightCard, TiltedCard, Magnet, and Aurora/Squares canvas backgrounds with prefers-reduced-motion compliance',
-      'Responsive dark charcoal and lavender layout across mobile, tablet, and desktop viewports',
-      'Built-in PDF Resume viewer, one-click Resume download, and direct mailto/phone contact workflows',
-    ],
-    image: '/src/assets/images/hero_frontend_developer_setup_1795845253020.jpg',
-    imageAlt:
-      'Preview of Dushyant Busa Personal Developer and AI Creative Portfolio website interface',
-    githubUrl: 'https://github.com/dushyantbusa-gif',
-  },
-];
-
-export const EDUCATION_TIMELINE: EducationItem[] = [
-  {
-    id: 'edu-bca',
-    degree: 'Bachelor of Computer Applications (BCA)',
-    institution: 'Darshan University, Rajkot',
-    period: 'Currently in 2nd Year · Expected Graduation: 2028',
-    status: 'Pursuing (2nd Year)',
-    scoreOrDetail: 'Expected Graduation: 2028',
-    description:
-      'Pursuing undergraduate degree in Computer Applications with a strong focus on foundational programming in C and Java, web development using HTML, CSS, and JavaScript, and problem-solving.',
-    highlights: [
-      'Core coursework in C Programming, Object-Oriented Programming with Java, and Web Technologies (HTML, CSS, JavaScript)',
-      'Building practical foundations in software logic, data structures basics, and frontend web interfaces',
-      'Actively exploring AI-assisted creative workflows alongside academic studies',
+    id: 'darshan-campus-map',
+    number: '01',
+    title: 'Darshan Campus Map',
+    status: 'In Progress',
+    shortDescription:
+      'A campus navigation project designed to help students explore university locations and facilities.',
+    fullDescription:
+      'Darshan Campus Map is an ongoing student project focused on making Darshan University easier to navigate for new and visiting students. The layout aims to organize campus blocks, departments, and everyday facilities in a clean, searchable interface.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    visualType: 'campus-map',
+    notes: [
+      'Currently in active planning and early development.',
+      'Visual shown is a minimal structural schematic, not a finished application screenshot.',
+      'Repository and live deployment will be linked once completed.',
     ],
   },
   {
-    id: 'edu-class-12',
-    degree: 'Class XII (Higher Secondary Examination)',
-    institution: 'Gujarat Higher Secondary Education Board',
-    period: 'Completed in 2025',
-    status: 'Completed · 2025',
-    scoreOrDetail: '91.91 Percentile Rank',
-    description:
-      'Completed Class XII higher secondary education in 2025 with a 91.91 Percentile Rank.',
-    highlights: [
-      'Achieved 91.91 Percentile Rank in Class XII (2025)',
-      'Developed strong analytical thinking and dedication to computer science studies',
-    ],
-  },
-  {
-    id: 'edu-class-10',
-    degree: 'Class X (Secondary School Examination)',
-    institution: 'Gujarat Secondary Education Board',
-    period: 'Completed in 2023',
-    status: 'Completed · 2023',
-    scoreOrDetail: '88.61 Percentile Rank',
-    description:
-      'Completed Class X secondary school examination in 2023 with an 88.61 Percentile Rank.',
-    highlights: [
-      'Achieved 88.61 Percentile Rank in Class X (2023)',
-      'Built strong academic fundamentals in mathematics, logic, and computer basics',
+    id: 'personal-portfolio',
+    number: '02',
+    title: 'Personal Portfolio',
+    status: 'Live',
+    shortDescription:
+      'My personal developer portfolio showcasing my learning journey, skills, and projects.',
+    fullDescription:
+      'A minimal, editorial light-theme portfolio designed and built with React 19, TypeScript, Tailwind CSS v4, and Motion. Focused on clear typography, warm neutral whitespace, responsive behavior across mobile and desktop, accessibility, and honest presentation of my education and skills.',
+    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Motion'],
+    visualType: 'portfolio',
+    githubUrl: 'https://github.com/dushyantbusa-gif/my-portfolio-website-',
+    githubLabel: 'View on GitHub',
+    liveDemoUrl: '#home',
+    liveDemoLabel: 'Live Site',
+    notes: [
+      'Warm off-white editorial layout with DM Sans and Inter typography.',
+      'Includes accessible mobile navigation, reduced-motion support, and official resume preview & download.',
+      'Source code hosted publicly on GitHub.',
     ],
   },
 ];
 
-export const DESIGN_MD_SPEC_TEXT = `# DESIGN.md — Linear & Vercel Dark Charcoal & Lavender Precision System
-> Primary Design System Reference adapted from VoltAgent/awesome-design-md
-> Configured for Dushyant Narendrabhai Busa (Frontend Developer | AI Creative Technologist)
+export const EDUCATION_PRIMARY: EducationEntry = {
+  id: 'bca-darshan',
+  institution: 'Darshan University',
+  degree: 'Bachelor of Computer Applications (BCA)',
+  period: 'Second Year · Expected Graduation: 2028',
+  location: 'Rajkot, Gujarat, India',
+  detail:
+    'Focused on programming fundamentals, web development, database management systems, and data structures.',
+};
 
-## 1. Visual Theme & Atmosphere
-- Aesthetic Direction: Linear & Vercel-inspired Dark Charcoal Precision with Lavender & Purple Accents
-- Mood: Deep charcoal canvas (#08080C), crisp 1px structural borders (#232334), modern glassmorphism surfaces, and directional radial cursor spotlights.
+export const EDUCATION_PRIOR: EducationEntry[] = [
+  {
+    id: 'class-12',
+    institution: 'Higher Secondary Examination',
+    degree: 'Class XII',
+    period: '2025',
+    location: 'Gujarat Board',
+    detail: '91.91 Percentile Rank',
+  },
+  {
+    id: 'class-10',
+    institution: 'Secondary School Examination',
+    degree: 'Class X',
+    period: '2023',
+    location: 'Gujarat Board',
+    detail: '88.61 Percentile Rank',
+  },
+];
 
-## 2. Color Palette & Roles (60-30-10 Allocation)
-- 60% Dominant Neutral Canvas:
-  --bg-canvas: #08080C (Deep Charcoal Obsidian)
-  --bg-surface: #0F0F16 (Dark Charcoal Slate)
-- 30% Structural Surfaces & Typography:
-  --bg-elevated: #161622 (Elevated Interactive Surface)
-  --border-hairline: #232334 (1px Structural Divider)
-  --text-primary: #FAFAFA | --text-secondary: #A1A1AA | --text-muted: #71717A
-- 10% Lavender & Purple Focal Accent Budget:
-  --accent-primary: #A78BFA (Electric Lavender)
-  --accent-secondary: #8B5CF6 (Rich Purple)
-  --spotlight-radial: rgba(167, 139, 250, 0.17)
+/**
+ * Editable Developer Journey Milestones (No invented exact dates).
+ */
+export const JOURNEY_MILESTONES: JourneyMilestone[] = [
+  {
+    id: 'step-1',
+    step: '01',
+    title: 'Started Learning Programming',
+    description:
+      'Built comfort with logical thinking, loops, conditions, and structured problem solving through foundational C and Java coursework.',
+  },
+  {
+    id: 'step-2',
+    step: '02',
+    title: 'Learned HTML and CSS',
+    description:
+      'Practiced semantic page structure, responsive layouts with Flexbox and Grid, and clean visual spacing across devices.',
+  },
+  {
+    id: 'step-3',
+    step: '03',
+    title: 'Started JavaScript',
+    description:
+      'Began adding client-side interactivity, event handling, and dynamic behavior to web pages.',
+  },
+  {
+    id: 'step-4',
+    step: '04',
+    title: 'Explored React.js',
+    description:
+      'Started learning component-based architecture, props, state, and reusable UI design using React and TypeScript.',
+  },
+  {
+    id: 'step-5',
+    step: '05',
+    title: 'Started Building Personal Projects',
+    description:
+      'Applying classroom concepts to real projects like Darshan Campus Map and this personal portfolio.',
+  },
+  {
+    id: 'step-6',
+    step: '06',
+    title: 'Exploring Full Stack Development',
+    description:
+      'Continuing to strengthen Python, DBMS, and Data Structures fundamentals while working toward full stack web development.',
+  },
+];
 
-## 3. Typography Rules (2+1 Font System)
-- Display & Body Sans: 'Plus Jakarta Sans', weights 400 / 500 / 600 / 700
-- Technical Monospace: 'JetBrains Mono', tabular-nums enforced on all academic percentiles & dates
-
-## 4. Preserved React Bits Component Architecture
-- SplitText & DecryptedText: Hero typographic spring reveals & cryptographic hover decoding
-- SpotlightCard & TiltedCard: Radial lavender cursor illumination + 3D perspective matrix transforms
-- Magnet: Proximity cursor attraction wrapper for primary CTAs
-- AnimatedList: Layout-animated Education timeline
-- InteractiveBackground: Switchable GPU Canvas (Aurora Mesh <-> Interactive Squares)`;
+export const NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
+];

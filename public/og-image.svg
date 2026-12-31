@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F8F7F3" />
+  <line x1="80" y1="112" x2="1120" y2="112" stroke="#E5E3DE" stroke-width="2" />
+  <text x="80" y="84" font-family="DM Sans, Arial, sans-serif" font-weight="700" font-size="32" fill="#171717" letter-spacing="-1">DB.</text>
+  <text x="1120" y="84" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="18" fill="#737373">Rajkot, Gujarat, India</text>
+  <text x="80" y="295" font-family="DM Sans, Arial, sans-serif" font-weight="600" font-size="84" fill="#171717" letter-spacing="-3.5">Hi, I'm Dushyant Busa.</text>
+  <text x="80" y="368" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="30" fill="#525252">Aspiring Full Stack Developer · BCA Student at Darshan University</text>
+  <line x1="80" y1="505" x2="1120" y2="505" stroke="#E5E3DE" stroke-width="2" />
+  <text x="80" y="555" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="20" fill="#526B91">HTML · CSS · JavaScript · React.js · C · Java · Python</text>
+  <text x="1120" y="555" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="18" fill="#737373">dusyantbusa@gmail.com</text>
+</svg>
