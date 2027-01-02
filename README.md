@@ -19,8 +19,8 @@ Minimal editorial light-theme developer portfolio for **Dushyant Narendrabhai Bu
 
 ## Selected Projects
 
-1. **Darshan Campus Map** (`In Progress`) — Interactive campus navigation concept for Darshan University. Uses an honest labeled concept schematic; GitHub repository coming soon.
-2. **Personal Portfolio** (`Live`) — Minimal editorial developer portfolio built with React 19, TypeScript, Tailwind CSS v4, and Motion. Source: [my-portfolio-website-](https://github.com/dushyantbusa-gif/my-portfolio-website-).
+1. **Darshan University 3D Campus Map** (`Featured Project`) — An interactive 3D campus map project focused on visualizing Darshan University's campus and helping students explore campus locations. Repository: [Darshan-University-3D-Map-](https://github.com/dushyantbusa-gif/Darshan-University-3D-Map-) (currently private or returning 404; stack and screenshots pending public verification).
+2. **Personal Portfolio Website** (`Live`) — Minimal editorial developer portfolio built with React 19, TypeScript, Tailwind CSS v4, Vite, Motion, and Lucide Icons. Source: [my-portfolio-website-](https://github.com/dushyantbusa-gif/my-portfolio-website-).
 
 ---
 

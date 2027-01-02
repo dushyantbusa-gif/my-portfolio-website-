@@ -1,8 +1,29 @@
+# Dependencies
 node_modules/
-build/
+
+# Build output
 dist/
+build/
 coverage/
-.DS_Store
-*.log
-.env*
+
+# Environment variables (keep .env.example only)
+.env
+.env.*
 !.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Private keys and certificates (safety guard)
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

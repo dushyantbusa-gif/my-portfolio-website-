@@ -3,6 +3,7 @@ import { ArrowUpRight, Download, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { ProjectItem } from '../data/portfolioData';
 import { ProjectPreview } from './ProjectPreview';
+import { getSafeAnchorId, getSafeHref, isExternalHttpUrl } from '../utils/safeUrl';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -56,7 +57,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 <span aria-hidden="true">·</span>
                 <span
                   className={
-                    project.status === 'In Progress' ? 'text-[#526B91]' : 'text-[#171717]'
+                    project.status === 'Featured Project' || project.status === 'In Progress'
+                      ? 'text-[#526B91]'
+                      : 'text-[#171717]'
                   }
                 >
                   {project.status}
@@ -73,7 +76,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </div>
 
             <div className="group">
-              <ProjectPreview visualType={project.visualType} title={project.title} />
+              <ProjectPreview
+                visualType={project.visualType}
+                title={project.title}
+                featured={project.featured}
+                imageSrc={project.imageSrc}
+                imageAlt={project.imageAlt}
+                previewCaption={project.previewCaption}
+              />
             </div>
 
             <div className="p-6 md:p-8 space-y-6">
@@ -89,13 +99,30 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 </p>
               </div>
 
+              {project.problemStatement && (
+                <div className="border-t border-[#E5E3DE] pt-5">
+                  <div className="text-[12px] font-medium tracking-[0.04em] text-[#526B91] mb-2">
+                    Problem It Addresses
+                  </div>
+                  <p className="text-[15px] leading-[1.65] text-[#525252]">
+                    {project.problemStatement}
+                  </p>
+                </div>
+              )}
+
               <div className="border-t border-[#E5E3DE] pt-5">
                 <div className="text-[12px] font-medium tracking-[0.04em] text-[#737373] mb-2">
                   Technologies
                 </div>
-                <div className="text-[15px] text-[#171717]">
-                  {project.technologies.join(' · ')}
-                </div>
+                {project.technologies.length > 0 ? (
+                  <div className="text-[15px] text-[#171717]">
+                    {project.technologies.join(' · ')}
+                  </div>
+                ) : (
+                  <div className="text-[14px] text-[#737373]">
+                    {project.techNote || 'Stack details pending repository verification.'}
+                  </div>
+                )}
               </div>
 
               <div className="border-t border-[#E5E3DE] pt-5">
@@ -113,38 +140,49 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 border-t border-[#E5E3DE] pt-5">
-                {project.githubUrl ? (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#171717] px-5 py-3 text-[14px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#526B91]"
-                  >
-                    <span>{project.githubLabel || 'GitHub'}</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <span className="text-[14px] text-[#737373]">
-                    GitHub repository will be linked once completed.
-                  </span>
-                )}
+                {(() => {
+                  const safeGithubUrl = getSafeHref(project.githubUrl);
+                  return safeGithubUrl ? (
+                    <a
+                      href={safeGithubUrl}
+                      target={isExternalHttpUrl(safeGithubUrl) ? '_blank' : undefined}
+                      rel={isExternalHttpUrl(safeGithubUrl) ? 'noopener noreferrer' : undefined}
+                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#171717] px-5 py-3 text-[14px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#526B91]"
+                    >
+                      <span>{project.githubLabel || 'GitHub'}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="text-[14px] text-[#737373]">
+                      GitHub repository will be linked once completed.
+                    </span>
+                  );
+                })()}
 
-                {project.liveDemoUrl && (
-                  <a
-                    href={project.liveDemoUrl}
-                    onClick={(e) => {
-                      if (project.liveDemoUrl?.startsWith('#')) {
-                        e.preventDefault();
-                        onClose();
-                        const target = document.querySelector(project.liveDemoUrl);
-                        target?.scrollIntoView({ behavior: 'smooth' });
-                      }
-                    }}
-                    className="inline-flex items-center gap-2 rounded-[4px] border border-[#171717] bg-transparent px-5 py-3 text-[14px] font-medium text-[#171717] transition-colors duration-200 hover:bg-[#EEECE6]"
-                  >
-                    <span>{project.liveDemoLabel || 'Live Demo'}</span>
-                  </a>
-                )}
+                {(() => {
+                  const safeDemoUrl = getSafeHref(project.liveDemoUrl);
+                  if (!safeDemoUrl) return null;
+                  const external = isExternalHttpUrl(safeDemoUrl);
+                  const anchorId = getSafeAnchorId(safeDemoUrl);
+                  return (
+                    <a
+                      href={safeDemoUrl}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                      onClick={(e) => {
+                        if (anchorId) {
+                          e.preventDefault();
+                          onClose();
+                          const target = document.getElementById(anchorId);
+                          target?.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
+                      className="inline-flex items-center gap-2 rounded-[4px] border border-[#171717] bg-transparent px-5 py-3 text-[14px] font-medium text-[#171717] transition-colors duration-200 hover:bg-[#EEECE6]"
+                    >
+                      <span>{project.liveDemoLabel || 'Live Demo'}</span>
+                    </a>
+                  );
+                })()}
 
                 <button
                   type="button"
@@ -228,7 +266,7 @@ export const ResumeModal: React.FC<{
               </div>
               <div className="flex items-center gap-2.5">
                 <a
-                  href={resumePdfPath}
+                  href={getSafeHref(resumePdfPath) || '#'}
                   download={downloadFilename}
                   className="inline-flex items-center gap-2 rounded-[4px] bg-[#171717] px-4 py-2 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#526B91] whitespace-nowrap"
                 >

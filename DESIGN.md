@@ -60,4 +60,4 @@ The footer intentionally inverts the palette (`#171717` background with `#F8F7F3
 ## 5. Resume Preview & Project Visuals
 
 - **Resume Viewer (`ResumeModal`)**: Renders a faithful native HTML/CSS replica of `public/Dushyant_Busa_Resume.pdf` (no `<object>`, `<iframe>`, or `blob:` PDF embeds, avoiding sandboxed-frame blocks in Chrome) paired with a direct PDF download link.
-- **Project Previews (`ProjectPreview`)**: Uses honest SVG/CSS visuals — a labeled `Concept Schematic` for **Darshan Campus Map** (In Progress) and a miniature editorial wireframe for **Personal Portfolio**.
+- **Project Previews (`ProjectPreview`)**: Supports real screenshots via `imageSrc` in `src/data/portfolioData.ts`. Until screenshots are published in the repositories, renders an honest isometric architectural `Concept Schematic` for **Darshan University 3D Campus Map** (featured primary project) and a `Live Layout Preview` composition for **Personal Portfolio Website**.

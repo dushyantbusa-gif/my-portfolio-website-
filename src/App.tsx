@@ -9,6 +9,7 @@ import { Header } from './components/Header';
 import { Reveal } from './components/Reveal';
 import { ProjectPreview } from './components/ProjectPreview';
 import { ProjectModal, ResumeModal } from './components/Modals';
+import { getSafeHref, isExternalHttpUrl } from './utils/safeUrl';
 import {
   ABOUT_CONTENT,
   EDUCATION_PRIMARY,
@@ -28,7 +29,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [resumeOpen, setResumeOpen] = useState<boolean>(false);
-  const [copiedText, setCopiedText] = useState<string | null>(null);
+  const [copiedText, setCopiedText] = useState<{ message: string; isError: boolean } | null>(null);
 
   const currentYear = new Date().getFullYear();
 
@@ -61,11 +62,22 @@ export default function App() {
   }, []);
 
   const handleCopy = (value: string, label: string) => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(value).catch(() => {});
+    const showStatus = (message: string, isError: boolean) => {
+      setCopiedText({ message, isError });
+      window.setTimeout(() => setCopiedText(null), 2600);
+    };
+
+    if (!navigator.clipboard?.writeText) {
+      showStatus('Copy unavailable in this browser — select the email manually.', true);
+      return;
     }
-    setCopiedText(label);
-    window.setTimeout(() => setCopiedText(null), 2400);
+
+    navigator.clipboard
+      .writeText(value)
+      .then(() => showStatus(`Copied ${label}`, false))
+      .catch(() =>
+        showStatus('Could not copy automatically — select the email manually.', true)
+      );
   };
 
   return (
@@ -88,8 +100,10 @@ export default function App() {
             role="status"
             className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-[4px] border border-[#E5E3DE] bg-[#171717] px-4 py-2.5 text-[13px] font-medium text-[#F8F7F3]"
           >
-            <Check className="h-4 w-4 text-[#F8F7F3]" aria-hidden="true" />
-            <span>Copied {copiedText}</span>
+            {!copiedText.isError && (
+              <Check className="h-4 w-4 text-[#F8F7F3]" aria-hidden="true" />
+            )}
+            <span>{copiedText.message}</span>
           </div>
         )}
       </div>
@@ -249,96 +263,157 @@ export default function App() {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-              {PROJECTS.map((project, index) => (
-                <Reveal key={project.id} delay={index * 0.08}>
-                  <article className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-[#E5E3DE] bg-[#FFFFFF] transition-colors duration-200 hover:border-[#526B91]/50">
-                    {/* Project Visual Preview */}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      aria-label={`Open details for ${project.title}`}
-                      className="block w-full text-left cursor-pointer"
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+              {PROJECTS.map((project, index) => {
+                const isFeatured = Boolean(project.featured);
+                return (
+                  <Reveal
+                    key={project.id}
+                    delay={index * 0.08}
+                    className={
+                      isFeatured
+                        ? 'md:col-span-1 lg:col-span-7 flex'
+                        : 'md:col-span-1 lg:col-span-5 flex'
+                    }
+                  >
+                    <article
+                      className={`group flex h-full w-full flex-col overflow-hidden rounded-[6px] border bg-[#FFFFFF] transition-colors duration-200 hover:border-[#526B91]/60 ${
+                        isFeatured ? 'border-[#171717]/20' : 'border-[#E5E3DE]'
+                      }`}
                     >
-                      <ProjectPreview visualType={project.visualType} title={project.title} />
-                    </button>
+                      {/* Project Visual Preview */}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        aria-label={`Open details for ${project.title}`}
+                        className="block w-full text-left cursor-pointer"
+                      >
+                        <ProjectPreview
+                          visualType={project.visualType}
+                          title={project.title}
+                          featured={isFeatured}
+                          imageSrc={project.imageSrc}
+                          imageAlt={project.imageAlt}
+                          previewCaption={project.previewCaption}
+                        />
+                      </button>
 
-                    {/* Project Body */}
-                    <div className="flex flex-1 flex-col justify-between p-6 md:p-8">
-                      <div>
-                        <div className="flex items-center justify-between gap-2 text-[12px] font-medium tracking-[0.04em] text-[#737373] mb-3">
-                          <span className="tabular-nums">{project.number}</span>
-                          <span
-                            className={
-                              project.status === 'In Progress'
-                                ? 'text-[#526B91]'
-                                : 'text-[#171717]'
-                            }
+                      {/* Project Body */}
+                      <div className={`flex flex-1 flex-col justify-between ${isFeatured ? 'p-6 md:p-8 lg:p-9' : 'p-6 md:p-8'}`}>
+                        <div>
+                          <div className="flex items-center justify-between gap-3 text-[12px] font-medium tracking-[0.04em] text-[#737373] mb-3.5">
+                            <span className="tabular-nums">{project.number}</span>
+                            <span
+                              className={
+                                project.status === 'Featured Project' || project.status === 'In Progress'
+                                  ? 'text-[#526B91]'
+                                  : 'text-[#171717]'
+                              }
+                            >
+                              {project.status}
+                            </span>
+                          </div>
+
+                          <h3
+                            className={`font-display font-medium leading-[1.16] tracking-[-0.03em] text-[#171717] ${
+                              isFeatured
+                                ? 'text-[clamp(1.625rem,2.7vw,2.25rem)]'
+                                : 'text-[clamp(1.375rem,2.1vw,1.75rem)]'
+                            }`}
                           >
-                            {project.status}
-                          </span>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedProject(project)}
+                              className="text-left transition-colors duration-200 hover:text-[#526B91] cursor-pointer"
+                            >
+                              {project.title}
+                            </button>
+                          </h3>
+
+                          <p className="mt-3 text-[15px] md:text-[16px] leading-[1.65] text-[#525252]">
+                            {project.shortDescription}
+                          </p>
+
+                          {project.problemStatement && (
+                            <div className="mt-5 border-l-2 border-[#526B91]/40 pl-4">
+                              <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#526B91] mb-1">
+                                Problem It Addresses
+                              </div>
+                              <p className="text-[14px] leading-[1.6] text-[#525252]">
+                                {project.problemStatement}
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Clean unboxed technology list or honest pending note */}
+                          {project.technologies.length > 0 ? (
+                            <div className="mt-6 text-[13px] font-medium text-[#737373]">
+                              {project.technologies.join(' · ')}
+                            </div>
+                          ) : (
+                            project.techNote && (
+                              <div className="mt-6 text-[13px] text-[#737373]">
+                                {project.techNote}
+                              </div>
+                            )
+                          )}
                         </div>
 
-                        <h3 className="font-display text-[clamp(1.4375rem,2.2vw,1.875rem)] font-medium leading-[1.2] tracking-[-0.03em] text-[#171717]">
+                        {/* Card Actions */}
+                        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[#E5E3DE] pt-5 text-[14px] font-medium">
+                          {(() => {
+                            const safeGithubUrl = getSafeHref(project.githubUrl);
+                            return safeGithubUrl ? (
+                              <a
+                                href={safeGithubUrl}
+                                target={isExternalHttpUrl(safeGithubUrl) ? '_blank' : undefined}
+                                rel={isExternalHttpUrl(safeGithubUrl) ? 'noopener noreferrer' : undefined}
+                                className={
+                                  isFeatured
+                                    ? 'inline-flex items-center gap-1.5 rounded-[4px] bg-[#171717] px-4 py-2 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-200 hover:bg-[#526B91]'
+                                    : 'nav-link inline-flex items-center gap-1 text-[#171717] transition-colors duration-200 hover:text-[#526B91]'
+                                }
+                              >
+                                <span>{isFeatured ? 'GitHub Repository' : 'GitHub'}</span>
+                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </a>
+                            ) : (
+                              <span className="text-[13px] text-[#737373]">
+                                GitHub coming soon
+                              </span>
+                            );
+                          })()}
+
+                          {(() => {
+                            const safeDemoUrl = getSafeHref(project.liveDemoUrl);
+                            if (!safeDemoUrl) return null;
+                            const external = isExternalHttpUrl(safeDemoUrl);
+                            return (
+                              <a
+                                href={safeDemoUrl}
+                                target={external ? '_blank' : undefined}
+                                rel={external ? 'noopener noreferrer' : undefined}
+                                className="nav-link inline-flex items-center gap-1 text-[#171717] transition-colors duration-200 hover:text-[#526B91]"
+                              >
+                                <span>{project.liveDemoLabel || 'Live Demo'}</span>
+                              </a>
+                            );
+                          })()}
+
                           <button
                             type="button"
                             onClick={() => setSelectedProject(project)}
-                            className="text-left transition-colors duration-200 hover:text-[#526B91] cursor-pointer"
+                            className="ml-auto inline-flex items-center gap-1 text-[13px] font-medium text-[#526B91] transition-colors duration-200 hover:text-[#171717] cursor-pointer"
                           >
-                            {project.title}
+                            <span>Details</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
-                        </h3>
-
-                        <p className="mt-3 text-[15px] md:text-[16px] leading-[1.65] text-[#525252]">
-                          {project.shortDescription}
-                        </p>
-
-                        {/* Clean unboxed technology list */}
-                        <div className="mt-5 text-[13px] font-medium text-[#737373]">
-                          {project.technologies.join(' · ')}
                         </div>
                       </div>
-
-                      {/* Card Actions */}
-                      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#E5E3DE] pt-5 text-[14px] font-medium">
-                        {project.githubUrl ? (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="nav-link inline-flex items-center gap-1 text-[#171717] transition-colors duration-200 hover:text-[#526B91]"
-                          >
-                            <span>GitHub</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
-                        ) : (
-                          <span className="text-[13px] text-[#737373]">
-                            GitHub coming soon
-                          </span>
-                        )}
-
-                        {project.liveDemoUrl && (
-                          <a
-                            href={project.liveDemoUrl}
-                            className="nav-link inline-flex items-center gap-1 text-[#171717] transition-colors duration-200 hover:text-[#526B91]"
-                          >
-                            <span>{project.liveDemoLabel || 'Live Demo'}</span>
-                          </a>
-                        )}
-
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="ml-auto inline-flex items-center gap-1 text-[13px] font-medium text-[#526B91] transition-colors duration-200 hover:text-[#171717] cursor-pointer"
-                        >
-                          <span>Details</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
+                    </article>
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </section>

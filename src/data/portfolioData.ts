@@ -24,11 +24,17 @@ export interface ProjectItem {
   id: string;
   number: string;
   title: string;
-  status: 'In Progress' | 'Live';
+  featured?: boolean;
+  status: 'Featured Project' | 'In Progress' | 'Live';
   shortDescription: string;
+  problemStatement?: string;
   fullDescription: string;
   technologies: string[];
+  techNote?: string;
   visualType: 'campus-map' | 'portfolio';
+  imageSrc?: string;
+  imageAlt?: string;
+  previewCaption?: string;
   githubUrl?: string;
   githubLabel?: string;
   liveDemoUrl?: string;
@@ -158,41 +164,49 @@ export const SKILL_GROUPS: SkillCategoryGroup[] = [
  */
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'darshan-campus-map',
+    id: 'darshan-university-3d-campus-map',
     number: '01',
-    title: 'Darshan Campus Map',
-    status: 'In Progress',
+    title: 'Darshan University 3D Campus Map',
+    featured: true,
+    status: 'Featured Project',
     shortDescription:
-      'A campus navigation project designed to help students explore university locations and facilities.',
+      "An interactive 3D campus map project focused on visualizing Darshan University's campus and helping students explore campus locations.",
+    problemStatement:
+      'New students and visitors often find it difficult to visualize a university campus layout and locate buildings from plain text directions or flat maps. This project focuses on representing the campus in 3D so locations are easier to understand and explore.',
     fullDescription:
-      'Darshan Campus Map is an ongoing student project focused on making Darshan University easier to navigate for new and visiting students. The layout aims to organize campus blocks, departments, and everyday facilities in a clean, searchable interface.',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
+      "An interactive 3D campus map project focused on visualizing Darshan University's campus and helping students explore campus locations.",
+    technologies: [],
+    techNote: 'Exact tech stack pending public repository verification',
     visualType: 'campus-map',
+    previewCaption: 'Concept Schematic',
+    githubUrl: 'https://github.com/dushyantbusa-gif/Darshan-University-3D-Map-',
+    githubLabel: 'View Repository',
     notes: [
-      'Currently in active planning and early development.',
-      'Visual shown is a minimal structural schematic, not a finished application screenshot.',
-      'Repository and live deployment will be linked once completed.',
+      'GitHub repository link is currently private or not yet indexed publicly (returned HTTP 404 during inspection).',
+      'No features, frameworks, or live demo links have been guessed or invented.',
+      'Visual preview is an architectural isometric concept schematic—add a genuine screenshot via `imageSrc` in `src/data/portfolioData.ts` when ready.',
     ],
   },
   {
     id: 'personal-portfolio',
     number: '02',
-    title: 'Personal Portfolio',
+    title: 'Personal Portfolio Website',
     status: 'Live',
     shortDescription:
-      'My personal developer portfolio showcasing my learning journey, skills, and projects.',
+      'My personal portfolio website showcasing my technical skills, education, projects, and developer journey.',
     fullDescription:
-      'A minimal, editorial light-theme portfolio designed and built with React 19, TypeScript, Tailwind CSS v4, and Motion. Focused on clear typography, warm neutral whitespace, responsive behavior across mobile and desktop, accessibility, and honest presentation of my education and skills.',
-    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Motion'],
+      'A minimal, editorial light-theme portfolio built to present my technical skills, academic background, real projects, and developer journey with clarity and responsive polish across mobile and desktop.',
+    technologies: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Vite', 'Motion', 'Lucide Icons'],
     visualType: 'portfolio',
+    previewCaption: 'Live Layout Preview',
     githubUrl: 'https://github.com/dushyantbusa-gif/my-portfolio-website-',
-    githubLabel: 'View on GitHub',
+    githubLabel: 'View Repository',
     liveDemoUrl: '#home',
     liveDemoLabel: 'Live Site',
     notes: [
-      'Warm off-white editorial layout with DM Sans and Inter typography.',
-      'Includes accessible mobile navigation, reduced-motion support, and official resume preview & download.',
-      'Source code hosted publicly on GitHub.',
+      'Verified public GitHub repository (`my-portfolio-website-`, main branch; primarily TypeScript, HTML, and CSS).',
+      'Features accessible navigation, reduced-motion support, honest skill levels, and official resume preview & PDF download.',
+      'Source repo currently has no published screenshot images, so this card displays an accurate live composition of the site.',
     ],
   },
 ];
@@ -263,7 +277,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     step: '05',
     title: 'Started Building Personal Projects',
     description:
-      'Applying classroom concepts to real projects like Darshan Campus Map and this personal portfolio.',
+      'Applying classroom concepts to real projects like Darshan University 3D Campus Map and this personal portfolio.',
   },
   {
     id: 'step-6',
